@@ -1,0 +1,110 @@
+
+<main class="detail-page">
+
+  @if (loading) {
+    <div class="message">
+      Đang tải thông tin sản phẩm...
+    </div>
+  } @else if (errorMessage) {
+    <div class="message error">
+      {{ errorMessage }}
+      <a routerLink="/products">Quay lại sản phẩm</a>
+    </div>
+  } @else if (product) {
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a routerLink="/">Trang chủ</a>
+      <span>/</span>
+      <a routerLink="/products">Sản phẩm</a>
+      <span>/</span>
+      <span>{{ product.name }}</span>
+    </div>
+
+    <!-- Chi tiết sản phẩm -->
+    <section class="product-detail">
+
+      <!-- Hình ảnh -->
+      <div class="product-image">
+        <img
+          [src]="product.image"
+          [alt]="product.name"
+        >
+      </div>
+
+      <!-- Thông tin -->
+      <div class="product-info">
+
+        <span class="product-category">
+          {{ product.category?.name || 'Phụ kiện máy tính' }}
+        </span>
+
+        <h1>{{ product.name }}</h1>
+
+        <div class="product-price">
+          <strong>
+            {{ getPrice(product) | currency:'VND':'symbol':'1.0-0':'vi' }}
+          </strong>
+
+          @if (
+            product.salePrice &&
+            product.salePrice > 0 &&
+            product.salePrice < product.price
+          ) {
+            <del>
+              {{ product.price | currency:'VND':'symbol':'1.0-0':'vi' }}
+            </del>
+
+            <span class="sale-label">Đang giảm giá</span>
+          }
+        </div>
+
+        <div class="product-stock">
+          @if (product.stock > 0) {
+            <span class="in-stock">Còn hàng</span>
+            <span>Số lượng: {{ product.stock }}</span>
+          } @else {
+            <span class="out-stock">Hết hàng</span>
+          }
+        </div>
+
+        <div class="product-sold">
+          Đã bán: {{ product.soldCount || 0 }}
+        </div>
+
+        <button
+          class="buy-button"
+          type="button"
+          [disabled]="product.stock <= 0"
+          (click)="addToCart()"
+        >
+          {{ product.stock > 0 ? '🛒 Thêm vào giỏ hàng' : 'Hết hàng' }}
+        </button>
+
+        <div class="product-policy">
+          <p>🚚 Giao hàng toàn quốc</p>
+          <p>🛡️ Cam kết sản phẩm chính hãng</p>
+          <p>💬 Hỗ trợ khách hàng tận tình</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Mô tả -->
+    <section class="description-section">
+      <h2>Thông tin sản phẩm</h2>
+
+      @if (product.description) {
+        <p>{{ product.description }}</p>
+      } @else {
+        <p>Chưa có mô tả cho sản phẩm này.</p>
+      }
+    </section>
+
+    <a routerLink="/products" class="back-button">
+      ← Tiếp tục mua sắm
+    </a>
+
+  }
+
+</main>

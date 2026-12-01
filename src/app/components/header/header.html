@@ -1,0 +1,40 @@
+
+<header class="header">
+  <div class="top-header">
+    <a routerLink="/" class="logo">
+      <span>⚡</span>
+      <span>TechZone</span>
+    </a>
+
+    <a routerLink="/cart" class="cart-icon">🛒</a>
+  </div>
+
+  <form class="search-box" (ngSubmit)="searchProduct()">
+    <span>🔍</span>
+    <input
+      type="text"
+      name="keyword"
+      [(ngModel)]="keyword"
+      placeholder="Tìm chuột, bàn phím, tai nghe..."
+    />
+    <button type="submit">Tìm</button>
+  </form>
+
+  <nav class="header-nav">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+      Trang chủ
+    </a>
+
+    <a routerLink="/products" routerLinkActive="active">
+      Sản phẩm
+    </a>
+
+    <a routerLink="/category" routerLinkActive="active">
+    Danh mục
+    </a>
+    
+    <a routerLink="/bai_viet" routerLinkActive="active">
+      Bài viết
+    </a>
+  </nav>
+</header>

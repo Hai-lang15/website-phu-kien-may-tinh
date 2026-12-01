@@ -1,0 +1,50 @@
+
+<main class="categories-page">
+  <div class="page-heading">
+    <p>TECHZONE / DANH MỤC</p>
+    <h1>Tất cả danh mục</h1>
+    <span>Khám phá các danh mục phụ kiện máy tính</span>
+  </div>
+
+  @if (loading) {
+    <div class="status-message">
+      Đang tải danh mục...
+    </div>
+  }
+  @else if (errorMessage) {
+    <div class="status-message error">
+      {{ errorMessage }}
+    </div>
+  }
+  @else if (categories.length > 0) {
+    <div class="category-grid">
+      @for (category of categories; track category._id) {
+        <a
+          class="category-card"
+          [routerLink]="['/category', category.slug]">
+
+          <div class="category-image">
+            <img
+              [src]="category.image || 'https://placehold.co/300x220?text=TechZone'"
+              [alt]="category.name">
+          </div>
+
+          <div class="category-info">
+            <h3>{{ category.name }}</h3>
+
+            <p>
+              {{ category.description || 'Khám phá các sản phẩm trong danh mục này.' }}
+            </p>
+
+            <span>Xem sản phẩm →</span>
+          </div>
+        </a>
+      }
+    </div>
+  }
+  @else {
+    <div class="status-message">
+      Chưa có danh mục nào.
+    </div>
+  }
+</main>

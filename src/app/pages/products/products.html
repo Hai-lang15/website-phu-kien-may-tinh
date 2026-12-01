@@ -1,0 +1,32 @@
+
+@if (loading) {
+  <p class="status-message">Đang tải sản phẩm...</p>
+} @else if (errorMessage) {
+  <p class="error">{{ errorMessage }}</p>
+} @else if (products.length > 0) {
+  <div class="product-grid">
+    @for (product of products; track product._id) {
+      <div class="product-card">
+        <a [routerLink]="['/product', product.slug]">
+          <img [src]="product.image" [alt]="product.name">
+        </a>
+
+        <div class="product-info">
+          <h3>{{ product.name }}</h3>
+
+          <strong>
+            {{ cartService.getPrice(product) | currency:'VND':'symbol':'1.0-0':'vi' }}
+          </strong>
+
+          <button
+            [disabled]="product.stock <= 0"
+            (click)="addToCart(product)">
+            Thêm vào giỏ
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+} @else {
+  <p>Không tìm thấy sản phẩm.</p>
+}

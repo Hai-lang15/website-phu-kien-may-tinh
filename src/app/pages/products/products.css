@@ -1,0 +1,157 @@
+
+.products-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 18px 15px 30px;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.page-heading h2 {
+  margin: 0 0 6px;
+  color: #222;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.page-heading p {
+  margin: 0 0 18px;
+  color: #888;
+  font-size: 13px;
+}
+
+.search-box {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.search-box input:focus {
+  border-color: #f47721;
+}
+
+.search-box button {
+  padding: 0 18px;
+  border: none;
+  border-radius: 8px;
+  background: #f47721;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.product-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  background: #fff;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
+}
+
+.product-card a {
+  display: block;
+  width: 100%;
+  background: #f8f8f8;
+}
+
+.product-card img {
+  display: block;
+  width: 100%;
+  height: 145px;
+  padding: 8px;
+  object-fit: contain;
+  box-sizing: border-box;
+}
+
+.product-info {
+  padding: 10px;
+}
+
+.product-info h3 {
+  display: -webkit-box;
+  min-height: 38px;
+  margin: 0 0 8px;
+  overflow: hidden;
+  color: #333;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 19px;
+  -webkit-box-orient: vertical;
+}
+
+.product-info strong {
+  display: block;
+  margin-bottom: 10px;
+  color: #f47721;
+  font-size: 14px;
+}
+
+.product-info button {
+  width: 100%;
+  padding: 9px 5px;
+  border: none;
+  border-radius: 7px;
+  background: #f47721;
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.product-info button:hover {
+  background: #df6415;
+}
+
+.product-info button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.status-message,
+.empty-products {
+  padding: 35px 10px;
+  color: #888;
+  text-align: center;
+}
+
+.error {
+  color: #dc3545;
+  text-align: center;
+}
+
+@media (max-width: 350px) {
+  .product-grid {
+    gap: 8px;
+  }
+
+  .product-card img {
+    height: 120px;
+  }
+
+  .product-info {
+    padding: 8px;
+  }
+}

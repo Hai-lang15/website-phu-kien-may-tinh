@@ -1,0 +1,87 @@
+<div class="blogs-page">
+
+  <div class="page-heading">
+    <span class="heading-label">TECHZONE BLOG</span>
+    <h2>Tin tức công nghệ</h2>
+    <p>Cập nhật kiến thức, xu hướng và kinh nghiệm về phụ kiện máy tính.</p>
+  </div>
+
+  <div class="blog-search">
+    <span>🔍</span>
+    <input
+      type="text"
+      [(ngModel)]="keyword"
+      placeholder="Tìm kiếm bài viết..."
+    />
+  </div>
+
+  @if (loading) {
+    <div class="message">
+      <p>Đang tải bài viết...</p>
+    </div>
+  }
+
+  @else if (errorMessage) {
+    <div class="message error">
+      <p>{{ errorMessage }}</p>
+      <button (click)="loadBlogs()">Thử lại</button>
+    </div>
+  }
+
+  @else if (filteredBlogs.length > 0) {
+
+    <div class="blog-count">
+      Có {{ filteredBlogs.length }} bài viết
+    </div>
+
+    <div class="blog-list">
+      @for (blog of filteredBlogs; track blog._id) {
+
+        <article class="blog-card">
+
+          <a [routerLink]="['/bai_viet', blog.slug]" class="blog-image">
+            <img
+              [src]="blog.image || 'assets/no-image.png'"
+              [alt]="blog.title"
+            />
+          </a>
+
+          <div class="blog-info">
+
+            <span class="blog-date">
+              {{ blog.createdAt | date:'dd/MM/yyyy' }}
+            </span>
+
+            <h3>
+              <a [routerLink]="['/bai_viet', blog.slug]">
+                {{ blog.title }}
+              </a>
+            </h3>
+
+            <p>{{ blog.summary }}</p>
+
+            <div class="blog-footer">
+              <span>✍ {{ blog.author }}</span>
+
+              <a [routerLink]="['/bai_viet', blog.slug]">
+                Đọc tiếp →
+              </a>
+            </div>
+
+          </div>
+
+        </article>
+
+      }
+    </div>
+
+  }
+
+  @else {
+    <div class="message">
+      <h3>Không tìm thấy bài viết</h3>
+      <p>Hãy thử tìm kiếm bằng từ khóa khác nhé!</p>
+    </div>
+  }
+
+</div>
